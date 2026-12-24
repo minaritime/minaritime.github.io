@@ -28,7 +28,8 @@
   }));
   const loadScene = (tile) => {
     const img = scenes.get(tile);
-    if (!img.src) img.src = `img/${tile.dataset.id}-bg.webp`;
+    // data-v: 그림을 바꿨을 때 브라우저에 남은 옛 그림 대신 새로 받게 하는 판 번호
+    if (!img.src) img.src = `img/${tile.dataset.id}-bg.webp${tile.dataset.v ? `?v=${tile.dataset.v}` : ''}`;
     return img;
   };
 
